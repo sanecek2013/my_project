@@ -13,13 +13,14 @@ def timer():
 def timerspeed():
     timerspeedgo = int(input("за сколько секунд вы хотите сделать задания : "))
     time.sleep(timerspeedgo)
-    print("время вышло прошло",timerspeedgo,"секунд")
+    print("время вышло прошло", timerspeedgo, "секунд")
     test = input("какие задачи вы успели сделать : ")
     if not test:
         print("нету такой задачи")
-        return True
-    if test not in spisok:
-        print("нету такой задачи")
-        return True
-    spisok.remove(test)
-    print("поздравляю остались только такие задачи",spisok)
+        return
+    for zadacha in spisok:
+        if zadacha["text"] == test:
+            spisok.remove(zadacha)
+            print("поздравляю остались только такие задачи", spisok)
+            return
+    print("нету такой задачи")

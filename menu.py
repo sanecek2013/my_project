@@ -10,6 +10,7 @@ while True:
     print("6 = таймер на скорость выполнения задачи")
     print("7 = калькулятор для примеров")
     print("8 = показать дату через определенное количество дней")
+    print("9 = отметить выполненную задачу")
     vibor = input("выберите действие : ")
     if vibor == "1":
         spisoc()
@@ -28,5 +29,9 @@ while True:
         calculate()
     elif vibor == "8":
         data()
+    elif vibor == "9":
+        seespisok()
+        nomer = int(input("номер выполненной задачи : "))
+        mark_done(spisok, nomer)  
     else:
         print("некорректно попробуйте снова")
